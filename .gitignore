@@ -1,0 +1,15 @@
+node_modules
+dist
+*.local
+
+# Music and artwork belong to their owners: add your own, see README.md
+public/audio/*
+public/covers/*
+
+# Personal references, recordings and screenshots in the project folder
+/*.mp3
+/*.mp4
+/*.pdf
+/*.jpg
+/*.jpeg
+/*.png

@@ -1,0 +1,8 @@
+:root {
+  --font: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --ink-on-light: #14161c;
+  --ink-on-dark: #f3f4f8;
+  --neutral: #8791ad;
+}
+[data-theme] { --ink: var(--ink-on-light); --panel: #f3f4f8; --ink-face: rgb(30 33 46 / 0.74); }
+[data-theme='black'] { --ink: var(--ink-on-dark); --panel: #1b1d24; --ink-face: rgb(232 234 244 / 0.74); }

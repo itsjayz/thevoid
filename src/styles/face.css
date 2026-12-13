@@ -1,0 +1,138 @@
+/* The controls on the liquid. Sizes use cqw/cqh: a share of the player itself. */
+.face {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0 0;
+  container-type: size;
+  /* See-through ink, so the liquid underneath tints it. */
+  --ink: var(--ink-face);
+  color: var(--ink);
+  /* The liquid underneath stays draggable between the controls. */
+  pointer-events: none;
+  user-select: none;
+}
+.face button, .face input { pointer-events: auto; }
+
+.face .cover { position: absolute; object-fit: cover; -webkit-user-drag: none; }
+.face .title { position: absolute; display: flex; flex-direction: column; gap: 0.2em; min-width: 0; line-height: 1.3; }
+.face .title strong { font-weight: 400; text-wrap: balance; }
+.face .title span { opacity: 0.82; }
+
+.face button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.2s, scale 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.face button:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.face button:active { scale: 0.88; }
+.face button:focus-visible { outline-offset: -2px; }
+.face svg { width: 22px; height: 22px; stroke-width: 2; }
+.face .play svg { width: 28px; height: 28px; stroke-width: 1; }
+
+.face .progress {
+  position: absolute;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.face .progress span { opacity: 0.9; }
+.face .progress input { grid-column: 1 / -1; }
+.face .transport { position: absolute; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.face .volume { position: absolute; display: flex; align-items: center; }
+
+.face input[type='range'] {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+.face input::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--ink) var(--filled), color-mix(in srgb, var(--ink) 25%, transparent) var(--filled));
+}
+.face input::-moz-range-track { height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 25%, transparent); }
+.face input::-moz-range-progress { height: 5px; border-radius: 3px; background: var(--ink); }
+.face input::-webkit-slider-thumb { appearance: none; width: 13px; height: 13px; margin-top: -4px; border-radius: 50%; background: var(--ink); }
+.face input::-moz-range-thumb { width: 13px; height: 13px; border: 0; border-radius: 50%; background: var(--ink); }
+.face input:focus-visible { outline-offset: 0; border-radius: 8px; }
+
+/* A new song's cover and title surface gently. */
+.face .cover, .face .title { animation: surface 0.6s ease-out; }
+@keyframes surface { from { opacity: 0; } }
+
+/* Card: cover and title above, progress across, controls below. */
+.face[data-form='card'] .cover { left: 10cqw; top: 13cqh; width: 33cqh; height: 33cqh; border-radius: 8cqh; }
+.face[data-form='card'] .title { left: calc(15cqw + 33cqh); right: 11cqw; top: 13cqh; height: 33cqh; justify-content: center; font-size: clamp(13px, 4cqw, 20px); }
+.face[data-form='card'] .progress { left: 10cqw; right: 12cqw; top: 51cqh; }
+.face[data-form='card'] .transport { left: calc(10cqw - 11px); bottom: 8cqh; gap: 6px; }
+.face[data-form='card'] .volume { right: 12cqw; bottom: 8cqh; width: 28cqw; }
+@container (max-width: 360px) {
+  .face[data-form='card'] .volume { width: 44px; right: 9cqw; }
+  .face[data-form='card'] .volume input { display: none; }
+}
+
+/* iPod: everything to read is in the screen, everything to press on the wheel.
+   The wheel's centre and the screen match relief() in liquid.frag. */
+.face[data-form='ipod'] .cover { left: 15cqw; top: 10.5cqh; width: 33cqw; height: 33cqw; border-radius: 4cqw; }
+.face[data-form='ipod'] .title { left: 52cqw; right: 13cqw; top: 10.5cqh; height: 33cqw; justify-content: center; font-size: clamp(11px, 5cqw, 15px); }
+.face[data-form='ipod'] .progress { left: 15cqw; right: 15cqw; top: 33.5cqh; font-size: 11px; }
+.face[data-form='ipod'] .progress input { height: 20px; }
+.face[data-form='ipod'] .transport button, .face[data-form='ipod'] .volume-steps button {
+  position: absolute;
+  top: calc(71cqh - 22px);
+  left: calc(50cqw - 22px);
+}
+.face[data-form='ipod'] .transport { display: block; inset: 0; }
+.face[data-form='ipod'] .back { translate: -23cqw 0; }
+.face[data-form='ipod'] .ahead { translate: 23cqw 0; }
+.face[data-form='ipod'] .louder { translate: 0 -23cqw; }
+.face[data-form='ipod'] .quieter { translate: 0 23cqw; }
+
+/* Walkman: each button covers one of the keys on top, with
+   its label standing above the key. */
+.face[data-form='walkman'] .transport { display: contents; }
+.face[data-form='walkman'] button {
+  position: absolute;
+  bottom: calc(100% - 10px);
+  width: 15cqw;
+  height: 56px;
+  padding-bottom: 28px;
+  border-radius: 10px;
+  translate: var(--behind-x, 0) var(--behind-y, 0);
+}
+.face[data-form='walkman'] .back { left: 20cqw; }
+.face[data-form='walkman'] .play { left: 35cqw; }
+.face[data-form='walkman'] .ahead { left: 50cqw; }
+.face[data-form='walkman'] .volume button { left: 65cqw; }
+.face[data-form='walkman'] button:hover { background: none; }
+.face[data-form='walkman'] svg { width: 18px; height: 18px; }
+.face[data-form='walkman'] .title { left: 14cqw; right: 45cqw; top: 70cqh; height: 12cqh; justify-content: center; font-size: clamp(11px, 2.7cqw, 15px); gap: 0; }
+/* Its mute button belongs to the fourth key, apart from the slider. */
+.face[data-form='walkman'] .volume { display: contents; }
+.face[data-form='walkman'] .volume input { position: absolute; right: 14cqw; width: 26cqw; top: calc(76cqh - 14px); }
+.face[data-form='walkman'] .progress { left: 14cqw; right: 14cqw; top: 83cqh; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+.face[data-form='walkman'] .progress input { grid-column: 2; grid-row: 1; }
+
+/* Phone: one tall column. */
+.face[data-form='phone'] .cover { left: 12cqw; top: 12cqh; width: 76cqw; height: 76cqw; border-radius: 7cqw; }
+.face[data-form='phone'] .title { left: 12cqw; right: 12cqw; top: calc(15cqh + 76cqw); font-size: clamp(14px, 5.2cqw, 18px); }
+.face[data-form='phone'] .progress { left: 12cqw; right: 12cqw; top: calc(27cqh + 76cqw); }
+.face[data-form='phone'] .transport { left: 0; right: 0; bottom: 14cqh; gap: 7cqw; }
+.face[data-form='phone'] .play svg { width: 36px; height: 36px; }
+.face[data-form='phone'] .volume { left: 12cqw; right: 12cqw; bottom: 5.5cqh; }
