@@ -1,7 +1,7 @@
 import { Vector2 } from 'three';
 import { audioEngine } from '../../audio/AudioEngine';
 import { readBeats } from '../../audio/beatMap';
-import { TRACKS } from '../../audio/tracks';
+import { playlist } from '../../audio/tracks';
 import { usePlayerStore } from '../../store/playerStore';
 
 const COUNT = 8;
@@ -21,19 +21,29 @@ export class Ripples {
 
   /** Beat times of each song, by its index, as they become known. */
   private beats: (number[] | undefined)[] = [];
+  private tried = new Set<number>();
+  private loading = false;
   private heard = 0;
   private slot = 0;
   private usual = 0;
   private sinceLast = 99;
 
+  /** Finds the beats of every song that still lacks them, the one now playing first. */
   async load() {
-    for (const [index, { src }] of TRACKS.entries()) {
+    if (this.loading) return; // it picks up new songs by itself
+    this.loading = true;
+    for (;;) {
+      const songs = playlist();
+      const index = [usePlayerStore.getState().track, ...songs.keys()].find((i) => !this.tried.has(i));
+      if (index === undefined) break;
+      this.tried.add(index);
       try {
-        this.beats[index] ??= await readBeats(src);
+        this.beats[index] = await readBeats(songs[index].src);
       } catch (error) {
         console.warn('Could not map the beats; following the bass instead', error);
       }
     }
+    this.loading = false;
   }
 
   step(delta: number) {

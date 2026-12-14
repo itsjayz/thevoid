@@ -35,7 +35,7 @@ export function PlaybackControls() {
 
 function Artist() {
   const { artist } = useTrack();
-  return <span>{artist}</span>;
+  return artist ? <span>{artist}</span> : null;
 }
 
 function Progress() {

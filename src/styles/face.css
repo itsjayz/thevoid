@@ -17,6 +17,9 @@
 .face .cover { position: absolute; object-fit: cover; -webkit-user-drag: none; }
 .face .title { position: absolute; display: flex; flex-direction: column; gap: 0.2em; min-width: 0; line-height: 1.3; }
 .face .title strong { font-weight: 400; text-wrap: balance; }
+/* Imported songs can have names of any length. */
+.face .title strong, .face .title span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+.face[data-form='walkman'] .title :is(strong, span) { -webkit-line-clamp: 1; }
 .face .title span { opacity: 0.82; }
 
 .face button {

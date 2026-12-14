@@ -1,5 +1,5 @@
 import { usePlayerStore } from '../store/playerStore';
-import { TRACKS } from './tracks';
+import { playlist, type Track } from './tracks';
 
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 
@@ -17,7 +17,7 @@ class AudioEngine {
     const { audio } = this;
     const { setPlayback } = usePlayerStore.getState();
     audio.preload = 'metadata';
-    audio.src = TRACKS[usePlayerStore.getState().track].src;
+    audio.src = playlist()[usePlayerStore.getState().track].src;
     audio.volume = usePlayerStore.getState().volume;
     audio.addEventListener('play', () => setPlayback({ playing: true, failed: false }));
     audio.addEventListener('pause', () => setPlayback({ playing: false }));
@@ -27,6 +27,12 @@ class AudioEngine {
     audio.addEventListener('volumechange', () => setPlayback({ volume: audio.volume, muted: audio.muted }));
     audio.addEventListener('error', () => setPlayback({ playing: false, failed: true }));
     this.connectMediaKeys();
+  }
+
+  /** Unlocks sound. Must run during a click or key press. */
+  prepare() {
+    this.connectAnalyser();
+    this.context?.resume().catch(() => {});
   }
 
   /** Must follow a click or key press: browsers block sound until then. */
@@ -64,10 +70,20 @@ class AudioEngine {
 
   /** Moves along the playlist, around the end if needed, and keeps playing. */
   private change(by: number, play = !this.audio.paused) {
-    const { track, setPlayback } = usePlayerStore.getState();
-    const now = (track + by + TRACKS.length) % TRACKS.length;
-    this.audio.src = TRACKS[now].src;
-    setPlayback({ track: now, currentTime: 0, duration: 0, failed: false });
+    const { length } = playlist();
+    this.open((usePlayerStore.getState().track + by + length) % length, play);
+  }
+
+  /** Puts songs at the end of the playlist and plays the first of them. */
+  add(songs: Track[]) {
+    const { imported, setPlayback } = usePlayerStore.getState();
+    setPlayback({ imported: [...imported, ...songs.filter((song) => !imported.includes(song))] });
+    this.open(playlist().indexOf(songs[0]), true);
+  }
+
+  private open(index: number, play: boolean) {
+    this.audio.src = playlist()[index].src;
+    usePlayerStore.getState().setPlayback({ track: index, currentTime: 0, duration: 0, failed: false });
     this.describe();
     if (play) void this.play();
   }
@@ -139,8 +155,8 @@ class AudioEngine {
   /** Tells the system which song this is. */
   private describe() {
     if (!('mediaSession' in navigator)) return;
-    const { title, artist, cover } = TRACKS[usePlayerStore.getState().track];
-    navigator.mediaSession.metadata = new MediaMetadata({ title, artist, artwork: [{ src: cover, type: 'image/jpeg' }] });
+    const { title, artist, cover } = playlist()[usePlayerStore.getState().track];
+    navigator.mediaSession.metadata = new MediaMetadata({ title, artist, artwork: [{ src: cover }] });
   }
 
   /** Lets keyboard media keys, headsets and lock screens control playback. */

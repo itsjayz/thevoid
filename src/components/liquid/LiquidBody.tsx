@@ -7,7 +7,7 @@ import { usePlayerStore, type Stage } from '../../store/playerStore';
 import type { Drop, FusionController } from '../fusion/FusionController';
 import type { ManipulationController } from '../player/ManipulationController';
 import { readPalette } from '../../audio/coverPalette';
-import { TRACKS } from '../../audio/tracks';
+import { playlist } from '../../audio/tracks';
 import { Ripples } from './Ripples';
 import { createNoiseTexture, createOutlineTexture } from './noise';
 
@@ -94,7 +94,8 @@ export function LiquidBody({ controller, body }: Props) {
     [uniforms],
   );
   const ripples = useMemo(() => new Ripples(), []);
-  useEffect(() => void ripples.load(), [ripples]);
+  const imported = usePlayerStore((s) => s.imported);
+  useEffect(() => void ripples.load(), [ripples, imported]);
   const palettes = useRef<(Vector3[] | undefined)[]>([]);
   const pace = useRef({
     calm: 0,
@@ -114,7 +115,8 @@ export function LiquidBody({ controller, body }: Props) {
     [material, uniforms],
   );
   useEffect(() => {
-    TRACKS.forEach(({ cover }, index) => {
+    playlist().forEach(({ cover }, index) => {
+      if (palettes.current[index]) return;
       readPalette(cover).then(
         (colours) => {
           palettes.current[index] = colours.map((colour) => new Vector3(...colour));
@@ -123,7 +125,7 @@ export function LiquidBody({ controller, body }: Props) {
         (error) => console.warn('Could not read the album cover', error),
       );
     });
-  }, []);
+  }, [imported]);
   useEffect(() => {
     controller.resize(size.width / size.height);
     body.resize(size.width / size.height);

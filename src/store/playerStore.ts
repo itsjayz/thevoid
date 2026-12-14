@@ -1,11 +1,12 @@
 import { create } from 'zustand';
+import type { Track } from '../audio/tracks';
 
 export type Theme = 'black' | 'white';
 export type Form = 'card' | 'ipod' | 'walkman' | 'phone';
 export type Stage = 'opening' | 'fusing' | 'formed';
 
 export interface Playback {
-  /** Index in TRACKS. */
+  /** Index in playlist(). */
   track: number;
   playing: boolean;
   currentTime: number;
@@ -14,6 +15,8 @@ export interface Playback {
   muted: boolean;
   /** The audio file could not be loaded or played. */
   failed: boolean;
+  /** Songs from this device. They last until the page is closed. */
+  imported: Track[];
 }
 
 interface PlayerState extends Playback {
@@ -43,6 +46,7 @@ export const usePlayerStore = create<PlayerState>((set) => ({
   volume: 0.8,
   muted: false,
   failed: false,
+  imported: [],
   setStage: (stage) => set({ stage }),
   setForm: (form) => set({ form }),
   setMoved: (moved) => set({ moved }),

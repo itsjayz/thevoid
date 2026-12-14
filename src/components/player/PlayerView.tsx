@@ -8,6 +8,7 @@ import type { FusionController } from '../fusion/FusionController';
 import { FORMS, FORM_LABELS } from '../liquid/forms';
 import { Face } from './Face';
 import { Grips, SIZE_STEP } from './Grips';
+import { ImportButton } from './ImportButton';
 import type { ManipulationController } from './ManipulationController';
 import { PlaybackControls } from './PlaybackControls';
 
@@ -25,6 +26,7 @@ const SHORTCUTS = [
   ['1 2 3 4', 'Card, iPod, Walkman, Phone'],
   ['+ −', 'Grow or shrink'],
   ['R', 'Back to the card, centred'],
+  ['I', 'Import songs from this device'],
 ];
 
 /** Everything around the finished player: moving, resizing and choosing a form. */
@@ -95,6 +97,8 @@ export function PlayerView({ fusion, body, webgl }: Props) {
           </div>
         </Glass>
       </div>
+
+      <ImportButton />
 
       <div className="corner">
         {moved && (

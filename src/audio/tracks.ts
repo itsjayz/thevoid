@@ -56,9 +56,12 @@ const SONGS: Slot[] = [
   },
 ];
 
-/** Your own songs where their files are present, the stand-ins everywhere else. */
+/** The built-in songs: your own where their files are present, the stand-ins everywhere else. */
 export const TRACKS: Track[] = SONGS.map((song) =>
   __AUDIO_FILES__.includes(song.src.replace('/audio/', '')) ? song : (song.standIn ?? song),
 );
 
-export const useTrack = () => TRACKS[usePlayerStore((s) => s.track)];
+/** Every song there is now: the built-in ones, then those imported from the device. */
+export const playlist = () => [...TRACKS, ...usePlayerStore.getState().imported];
+
+export const useTrack = () => usePlayerStore((s) => TRACKS[s.track] ?? s.imported[s.track - TRACKS.length]);

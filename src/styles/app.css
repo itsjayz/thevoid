@@ -63,6 +63,9 @@ body { font-family: var(--font); background: var(--neutral); }
   transform: translateX(-50%);
 }
 .corner { top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); }
+.corner.import { right: auto; left: max(1rem, env(safe-area-inset-left)); flex-direction: column; align-items: flex-start; }
+.corner.import button:disabled { opacity: 0.5; cursor: progress; }
+.corner.import p { max-width: 15rem; margin: 0; padding: 0 0.875rem; font-size: 0.75rem; line-height: 1.5; pointer-events: none; }
 .forms button, .corner button {
   display: flex;
   align-items: center;
@@ -82,6 +85,8 @@ body { font-family: var(--font); background: var(--neutral); }
   transition: opacity 0.2s, background 0.2s;
 }
 .forms button:hover, .corner button:hover, .forms button[aria-pressed='true'] { opacity: 1; }
+/* Import, Reset, Replay and help share one row on the narrowest phones. */
+@media (max-width: 355px) { .corner button { padding: 0 0.4rem; } }
 .forms button[aria-pressed='true'] { background: color-mix(in srgb, var(--ink) 14%, transparent); }
 .forms button:active, .corner button:active { background: color-mix(in srgb, var(--ink) 22%, transparent); }
 .forms button:focus-visible, .corner button:focus-visible { opacity: 1; outline-offset: -2px; }
