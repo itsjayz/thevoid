@@ -7,8 +7,11 @@ export interface Track {
   cover: string;
 }
 
+/** File names in public/audio, filled in by vite.config.ts. */
+declare const __AUDIO_FILES__: string[];
+
 /** The songs, in playing order. Files live in public/. */
-export const TRACKS: Track[] = [
+const SONGS: Track[] = [
   // NoCopyrightSounds release: https://ncs.io/onandon
   {
     title: 'On & On',
@@ -35,5 +38,10 @@ export const TRACKS: Track[] = [
     cover: '/covers/beautiful-now.jpg',
   },
 ];
+
+const present = SONGS.filter(({ src }) => __AUDIO_FILES__.includes(src.replace('/audio/', '')));
+
+/** Only the songs whose files are there. The shared site does not have them all. */
+export const TRACKS = present.length ? present : SONGS;
 
 export const useTrack = () => TRACKS[usePlayerStore((s) => s.track)];

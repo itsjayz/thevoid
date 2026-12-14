@@ -19,8 +19,8 @@ pnpm dev
 ## Music
 
 One song is included, *On & On*. The covers of the other three are included, but not
-the songs: without them those three do not play. Put these
-files in `public/audio/`, or list your own songs in `src/audio/tracks.ts`:
+the songs. The player lists only the songs whose files it finds. Put these files in
+`public/audio/` and restart, or list your own songs in `src/audio/tracks.ts`:
 
 | Song | File |
 | --- | --- |
