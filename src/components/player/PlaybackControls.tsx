@@ -34,9 +34,8 @@ export function PlaybackControls() {
 }
 
 function Artist() {
-  const failed = usePlayerStore((s) => s.failed);
   const { artist } = useTrack();
-  return <span role={failed ? 'alert' : undefined}>{failed ? 'This song could not be played' : artist}</span>;
+  return <span>{artist}</span>;
 }
 
 function Progress() {
