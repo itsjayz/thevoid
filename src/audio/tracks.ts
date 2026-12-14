@@ -45,7 +45,7 @@ const SONGS: Slot[] = [
     artist: 'Arctic Monkeys',
     src: '/audio/i-wanna-be-yours-instrumental.mp3',
     cover: '/covers/arctic-monkeys-am.jpg',
-    standIn: macleod('Groove Grove', 'groove-grove', 'groove-grove'),
+    standIn: macleod('Groove Grove', 'groove-grove', 'arctic-monkeys-am'),
   },
   {
     title: 'Beautiful Now',
