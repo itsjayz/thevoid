@@ -2,9 +2,12 @@ node_modules
 dist
 *.local
 
-# Music and artwork belong to their owners: add your own, see README.md
+# Music belongs to its owners: add your own, see README.md
 public/audio/*
 public/covers/*
+!public/covers/did-i-tell-u-that-i-miss-u.jpg
+!public/covers/arctic-monkeys-am.jpg
+!public/covers/beautiful-now.jpg
 
 # Personal references, recordings and screenshots in the project folder
 /*.mp3

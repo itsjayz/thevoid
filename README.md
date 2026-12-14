@@ -18,8 +18,8 @@ pnpm dev
 
 ## Add music
 
-No songs or covers are included. Without them the player opens, but says that the
-song could not be played. Put these files in place, or list your own songs in
+The covers are included, the songs are not. Without them the player opens, but says
+that the song could not be played. Put these files in place, or list your own songs in
 `src/audio/tracks.ts`:
 
 | Song | `public/audio/` | `public/covers/` |
