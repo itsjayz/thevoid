@@ -4,7 +4,9 @@ dist
 
 # Music belongs to its owners: add your own, see README.md
 public/audio/*
+!public/audio/on-and-on.mp3
 public/covers/*
+!public/covers/on-and-on.jpg
 !public/covers/did-i-tell-u-that-i-miss-u.jpg
 !public/covers/arctic-monkeys-am.jpg
 !public/covers/beautiful-now.jpg

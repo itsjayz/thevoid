@@ -9,6 +9,13 @@ export interface Track {
 
 /** The songs, in playing order. Files live in public/. */
 export const TRACKS: Track[] = [
+  // NoCopyrightSounds release: https://ncs.io/onandon
+  {
+    title: 'On & On',
+    artist: 'Cartoon, Jéja ft. Daniel Levi',
+    src: '/audio/on-and-on.mp3',
+    cover: '/covers/on-and-on.jpg',
+  },
   {
     title: 'did i tell u that i miss u',
     artist: 'adore',

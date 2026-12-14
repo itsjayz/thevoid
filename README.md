@@ -16,17 +16,23 @@ pnpm dev
 
 `pnpm typecheck` checks the types and `pnpm build` makes a production build.
 
-## Add music
+## Music
 
-The covers are included, the songs are not. Without them the player opens, but says
-that the song could not be played. Put these files in place, or list your own songs in
-`src/audio/tracks.ts`:
+One song is included, *On & On*. The covers of the other three are included, but not
+the songs: without them the player says that the song could not be played. Put these
+files in `public/audio/`, or list your own songs in `src/audio/tracks.ts`:
 
-| Song | `public/audio/` | `public/covers/` |
-| --- | --- | --- |
-| 1 | `did-i-tell-u-that-i-miss-u.mp3` | `did-i-tell-u-that-i-miss-u.jpg` |
-| 2 | `i-wanna-be-yours-instrumental.mp3` | `arctic-monkeys-am.jpg` |
-| 3 | `beautiful-now.mp3` | `beautiful-now.jpg` |
+| Song | File |
+| --- | --- |
+| 2 | `did-i-tell-u-that-i-miss-u.mp3` |
+| 3 | `i-wanna-be-yours-instrumental.mp3` |
+| 4 | `beautiful-now.mp3` |
+
+### Credit
+
+Song: Cartoon, Jéja - On & On (feat. Daniel Levi) [NCS Release]  
+Music provided by NoCopyrightSounds  
+Free Download/Stream: https://ncs.io/onandon
 
 ## Controls
 
