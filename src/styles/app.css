@@ -54,19 +54,19 @@ body { font-family: var(--font); background: var(--neutral); }
 .handle:focus-visible { outline-offset: -4px; }
 .handle svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
 
-.forms, .corner { position: absolute; display: flex; gap: 2px; }
-.forms-row { display: flex; gap: 2px; }
-.forms-glass { padding: 4px; border-radius: 26px; background: color-mix(in srgb, var(--panel) 38%, transparent); }
-.forms {
+.dock, .corner { position: absolute; display: flex; gap: 2px; }
+.dock-row { display: flex; gap: 2px; }
+.dock-glass { padding: 4px; border-radius: 26px; background: color-mix(in srgb, var(--panel) 38%, transparent); }
+.dock {
+  gap: 8px;
   bottom: max(1.25rem, env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
 }
+/* Importing is an action of its own, so it has its own round piece of glass. */
+.import p { position: absolute; bottom: calc(100% + 0.75rem); left: 0; right: 0; margin: 0; text-align: center; font-size: 0.75rem; line-height: 1.5; pointer-events: none; }
 .corner { top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); }
-.corner.import { right: auto; left: max(1rem, env(safe-area-inset-left)); flex-direction: column; align-items: flex-start; }
-.corner.import button:disabled { opacity: 0.5; cursor: progress; }
-.corner.import p { max-width: 15rem; margin: 0; padding: 0 0.875rem; font-size: 0.75rem; line-height: 1.5; pointer-events: none; }
-.forms button, .corner button {
+.dock button, .corner button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -84,12 +84,14 @@ body { font-family: var(--font); background: var(--neutral); }
   opacity: 0.85;
   transition: opacity 0.2s, background 0.2s;
 }
-.forms button:hover, .corner button:hover, .forms button[aria-pressed='true'] { opacity: 1; }
-/* Import, Reset, Replay and help share one row on the narrowest phones. */
-@media (max-width: 355px) { .corner button { padding: 0 0.4rem; } }
-.forms button[aria-pressed='true'] { background: color-mix(in srgb, var(--ink) 14%, transparent); }
-.forms button:active, .corner button:active { background: color-mix(in srgb, var(--ink) 22%, transparent); }
-.forms button:focus-visible, .corner button:focus-visible { opacity: 1; outline-offset: -2px; }
+.dock button:hover, .corner button:hover, .dock button[aria-pressed='true'] { opacity: 1; }
+.dock button[aria-pressed='true'] { background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.dock button:active, .corner button:active { background: color-mix(in srgb, var(--ink) 22%, transparent); }
+.dock button:focus-visible, .corner button:focus-visible { opacity: 1; outline-offset: -2px; }
+
+.import button { width: 44px; padding: 0; }
+.import button:disabled { opacity: 0.4; cursor: progress; }
+@media (max-width: 355px) { .dock-row button { padding: 0 0.5rem; } }
 
 .shortcuts {
   inset: calc(max(1rem, env(safe-area-inset-top)) + 52px) max(1rem, env(safe-area-inset-right)) auto auto;

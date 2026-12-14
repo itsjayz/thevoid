@@ -28,7 +28,7 @@ restart, or list your own songs in `src/audio/tracks.ts`:
 | 3 | `i-wanna-be-yours-instrumental.mp3` | Groove Grove |
 | 4 | `beautiful-now.mp3` | Nonstop |
 
-The Import button plays songs straight from your device, with the title, artist and
+The round button beside the bottom bar plays songs straight from your device, with the title, artist and
 cover stored in the file. Nothing is uploaded, and they are gone after a reload.
 
 ### Credits
@@ -54,7 +54,7 @@ http://creativecommons.org/licenses/by/4.0/
 | `↑` `↓` | Volume |
 | `P` `N` | Previous or next song |
 | `R` | Reset position and size |
-| `I` or the Import button | Play songs from your device |
+| `I` or the round button by the bottom bar | Play songs from your device |
 
 ## Built with
 

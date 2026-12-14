@@ -86,19 +86,20 @@ export function PlayerView({ fusion, body, webgl }: Props) {
         </>
       )}
 
-      <div className="forms" role="group" aria-label="Player form">
-        <Glass className="forms-glass">
-          <div className="forms-row">
-        {FORMS.map((id, index) => (
-          <button key={id} aria-pressed={form === id} aria-keyshortcuts={String(index + 1)} onClick={() => body.goTo(index)}>
-            {FORM_LABELS[id]}
-          </button>
-        ))}
-          </div>
-        </Glass>
+      <div className="dock">
+        <div role="group" aria-label="Player form">
+          <Glass className="dock-glass">
+            <div className="dock-row">
+              {FORMS.map((id, index) => (
+                <button key={id} aria-pressed={form === id} aria-keyshortcuts={String(index + 1)} onClick={() => body.goTo(index)}>
+                  {FORM_LABELS[id]}
+                </button>
+              ))}
+            </div>
+          </Glass>
+        </div>
+        <ImportButton />
       </div>
-
-      <ImportButton />
 
       <div className="corner">
         {moved && (

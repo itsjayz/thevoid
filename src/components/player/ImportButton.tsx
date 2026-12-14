@@ -1,3 +1,4 @@
+import { Glass } from '@samasante/liquid-glass';
 import { Upload } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { audioEngine } from '../../audio/AudioEngine';
@@ -50,11 +51,19 @@ export function ImportButton() {
   };
 
   return (
-    <div className="corner import">
-      <button aria-label="Import songs from this device" aria-keyshortcuts="i" aria-busy={busy} disabled={busy} onClick={pick}>
-        <Upload size={18} aria-hidden="true" />
-        Import
-      </button>
+    <div className="import">
+      <Glass className="dock-glass">
+        <button
+          aria-label="Import songs from this device"
+          title="Import songs"
+          aria-keyshortcuts="i"
+          aria-busy={busy}
+          disabled={busy}
+          onClick={pick}
+        >
+          <Upload size={18} aria-hidden="true" />
+        </button>
+      </Glass>
       <input
         ref={input}
         type="file"
