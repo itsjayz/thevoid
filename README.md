@@ -18,21 +18,25 @@ pnpm dev
 
 ## Music
 
-One song is included, *On & On*. The covers of the other three are included, but not
-the songs. The player lists only the songs whose files it finds. Put these files in
-`public/audio/` and restart, or list your own songs in `src/audio/tracks.ts`:
+*On & On* is included. The other three songs are not: a free track by Kevin MacLeod
+plays in each one's place. To hear your own, put these files in `public/audio/` and
+restart, or list your own songs in `src/audio/tracks.ts`:
 
-| Song | File |
-| --- | --- |
-| 2 | `did-i-tell-u-that-i-miss-u.mp3` |
-| 3 | `i-wanna-be-yours-instrumental.mp3` |
-| 4 | `beautiful-now.mp3` |
+| Song | Your file | Plays without it |
+| --- | --- | --- |
+| 2 | `did-i-tell-u-that-i-miss-u.mp3` | One Sly Move |
+| 3 | `i-wanna-be-yours-instrumental.mp3` | Groove Grove |
+| 4 | `beautiful-now.mp3` | Nonstop |
 
-### Credit
+### Credits
 
 Song: Cartoon, Jéja - On & On (feat. Daniel Levi) [NCS Release]  
 Music provided by NoCopyrightSounds  
 Free Download/Stream: https://ncs.io/onandon
+
+"One Sly Move", "Groove Grove" and "Nonstop" Kevin MacLeod (incompetech.com)  
+Licensed under Creative Commons: By Attribution 4.0 License  
+http://creativecommons.org/licenses/by/4.0/
 
 ## Controls
 

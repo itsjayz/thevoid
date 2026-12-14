@@ -2,7 +2,7 @@ import { Glass } from '@samasante/liquid-glass';
 import { CircleHelp, RotateCcw } from 'lucide-react';
 import { useEffect } from 'react';
 import { audioEngine } from '../../audio/AudioEngine';
-import { useTrack } from '../../audio/tracks';
+import { TRACKS, useTrack } from '../../audio/tracks';
 import { usePlayerStore } from '../../store/playerStore';
 import type { FusionController } from '../fusion/FusionController';
 import { FORMS, FORM_LABELS } from '../liquid/forms';
@@ -127,6 +127,11 @@ export function PlayerView({ fusion, body, webgl }: Props) {
             </div>
           ))}
         </dl>
+        <p className="credits">
+          {TRACKS.flatMap(({ credit }) => credit ?? []).map((credit) => (
+            <span key={credit}>{credit}</span>
+          ))}
+        </p>
       </div>
     </>
   );

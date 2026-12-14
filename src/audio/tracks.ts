@@ -5,43 +5,60 @@ export interface Track {
   artist: string;
   src: string;
   cover: string;
+  /** Attribution that the song's licence asks for. */
+  credit?: string;
 }
+
+/** A song of the playlist, with free music to play where its file is not there. */
+type Slot = Track & { standIn?: Track };
 
 /** File names in public/audio, filled in by vite.config.ts. */
 declare const __AUDIO_FILES__: string[];
 
+/** Kevin MacLeod's music: free to use with this credit. */
+const macleod = (title: string, file: string, cover: string): Track => ({
+  title,
+  artist: 'Kevin MacLeod',
+  src: `/audio/${file}.mp3`,
+  cover: `/covers/${cover}.jpg`,
+  credit: `"${title}" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0, creativecommons.org/licenses/by/4.0`,
+});
+
 /** The songs, in playing order. Files live in public/. */
-const SONGS: Track[] = [
-  // NoCopyrightSounds release: https://ncs.io/onandon
+const SONGS: Slot[] = [
   {
     title: 'On & On',
     artist: 'Cartoon, Jéja ft. Daniel Levi',
     src: '/audio/on-and-on.mp3',
     cover: '/covers/on-and-on.jpg',
+    credit: 'Song: Cartoon, Jéja - On & On (feat. Daniel Levi) [NCS Release]. Music provided by NoCopyrightSounds. Free Download/Stream: ncs.io/onandon',
   },
   {
     title: 'did i tell u that i miss u',
     artist: 'adore',
     src: '/audio/did-i-tell-u-that-i-miss-u.mp3',
     cover: '/covers/did-i-tell-u-that-i-miss-u.jpg',
+    standIn: macleod('One Sly Move', 'one-sly-move', 'did-i-tell-u-that-i-miss-u'),
   },
   {
     title: 'I Wanna Be Yours',
     artist: 'Arctic Monkeys',
     src: '/audio/i-wanna-be-yours-instrumental.mp3',
     cover: '/covers/arctic-monkeys-am.jpg',
+    standIn: macleod('Groove Grove', 'groove-grove', 'groove-grove'),
   },
   {
     title: 'Beautiful Now',
     artist: 'Zedd ft. Jon Bellion',
     src: '/audio/beautiful-now.mp3',
     cover: '/covers/beautiful-now.jpg',
+    standIn: macleod('Nonstop', 'nonstop', 'beautiful-now'),
   },
 ];
 
-const present = SONGS.filter(({ src }) => __AUDIO_FILES__.includes(src.replace('/audio/', '')));
-
-/** Only the songs whose files are there. The shared site does not have them all. */
-export const TRACKS = present.length ? present : SONGS;
+/** Your own songs where their files are present, the stand-ins everywhere else. */
+export const TRACKS: Track[] = SONGS.map((song) =>
+  __AUDIO_FILES__.includes(song.src.replace('/audio/', '')) ? song : (song.standIn ?? song),
+);
 
 export const useTrack = () => TRACKS[usePlayerStore((s) => s.track)];
